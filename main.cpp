@@ -8,6 +8,32 @@
 #include "recipe.h"
 using namespace std;
 
+void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
+    string idP[4] = {"P01", "P02", "P03", "P04"};
+    string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
+    int i;
+    Player x;
+    for (i = 0; i < 4; i++) {
+        x.id = idP[i];
+        x.nama = nmP[i];
+        x.level = 1;
+        insertLastPlayer(LP, createElmPlayer(x));
+    }
+    // Steve
+    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Oak_Log"), 10);
+    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Cobblestone"), 12);
+    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Dirt"), 20);
+    // Alex
+    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Oak_Planks"), 8);
+    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Stick"), 4);
+    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Cobblestone"), 5);
+    // Herobrine (P03) sengaja kosong
+    // Notch
+    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Oak_Log"), 3);
+    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Cobblestone"), 9);
+    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Sand"), 6);
+}
+
 void showMenu() {
     cout << "\n===== MINECRAFT INVENTORY =====" << endl;
     cout << "1.  Tambah player" << endl;
