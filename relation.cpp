@@ -46,7 +46,11 @@ void addToInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah) {
 
 void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
     adrRelation R = findRelation(LR, P, I);
+<<<<<<< HEAD
     berhasil = (jumlah > 0 && R != NULL && R->jumlah >= jumlah);
+=======
+    berhasil = (R != NULL && R->jumlah >= jumlah);
+>>>>>>> ee772b4 (update progress real fix loh ya)
     if (berhasil) {
         R->jumlah = R->jumlah - jumlah;
         if (R->jumlah == 0) {
@@ -115,6 +119,7 @@ void showHolders(ListRelation LR, adrItem I) {
     if (n == 0) {
         cout << " (tidak ada yang punya)" << endl;
     }
+<<<<<<< HEAD
 }
 
 void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
@@ -127,4 +132,6 @@ void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, i
     if (ditambah > 0) {
         addToInventory(LR, P, I, ditambah);
     }
+=======
+>>>>>>> ee772b4 (update progress real fix loh ya)
 }

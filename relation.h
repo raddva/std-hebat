@@ -1,9 +1,15 @@
+<<<<<<< HEAD
 #ifndef RELATION_H
 #define RELATION_H
+=======
+#ifndef RELASI_H
+#define RELASI_H
+>>>>>>> ee772b4 (update progress real fix loh ya)
 
 #include "player.h"
 #include "item.h"
 
+<<<<<<< HEAD
 const int MAX_STACK = 64;
 
 typedef struct elmRelation *adrRelation;
@@ -11,6 +17,13 @@ struct elmRelation {
     adrPlayer player;
     adrItem item;
     int jumlah;
+=======
+typedef struct elmRelation *adrRelation;
+struct elmRelation {
+    adrPlayer player;
+    adrItem item;       
+    int jumlah;         
+>>>>>>> ee772b4 (update progress real fix loh ya)
     adrRelation next;
 };
 
@@ -29,6 +42,11 @@ void deleteRelation(ListRelation &LR, adrRelation R);
 void deleteAllRelationOfPlayer(ListRelation &LR, adrPlayer P);
 void showInventory(ListRelation LR, adrPlayer P);
 void showHolders(ListRelation LR, adrItem I);
+<<<<<<< HEAD
 void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
 
 #endif
+=======
+
+#endif
+>>>>>>> ee772b4 (update progress real fix loh ya)
