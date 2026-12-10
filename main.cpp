@@ -8,6 +8,7 @@
 #include "recipe.h"
 using namespace std;
 
+<<<<<<< HEAD
 bool bacaInt(int &x) {
     bool ok;
     string sisa;
@@ -16,6 +17,18 @@ bool bacaInt(int &x) {
     if (!ok && !cin.eof()) {
         cin.clear();
         getline(cin, sisa);
+=======
+void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
+    string idP[4] = {"P01", "P02", "P03", "P04"};
+    string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
+    int i;
+    Player x;
+    for (i = 0; i < 4; i++) {
+        x.id = idP[i];
+        x.nama = nmP[i];
+        x.level = 1;
+        insertLastPlayer(LP, createElmPlayer(x));
+>>>>>>> 2b29ca3 (awokawokaw jancok)
     }
     return ok;
 }
@@ -170,8 +183,14 @@ int main() {
     createListRelation(LR);
     createBST(root);
     seedItem(LI);
+<<<<<<< HEAD
     seedRecipe(root);
     seedPlayer(LP, LI, LR);
+=======
+    seedRecipe(root); 
+    seedPlayer(LP, LI, LR);
+
+>>>>>>> 2b29ca3 (awokawokaw jancok)
 
     while (pilih != 0) {
         showMenu(modeAdmin);
