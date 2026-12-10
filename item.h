@@ -9,7 +9,7 @@ using namespace std;
 struct Item {
     string id;
     string nama;
-    string tipe;   // "BLOCK" atau "CRAFTED"
+    string tipe;   
 };
 
 typedef struct elmItem *adrItem;

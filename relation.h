@@ -4,11 +4,13 @@
 #include "player.h"
 #include "item.h"
 
+const int MAX_STACK = 64;
+
 typedef struct elmRelation *adrRelation;
 struct elmRelation {
-    adrPlayer player;   // pointer ke parent
-    adrItem item;       // pointer ke child
-    int jumlah;         // qty item di inventory player
+    adrPlayer player;
+    adrItem item;
+    int jumlah;
     adrRelation next;
 };
 
@@ -27,5 +29,6 @@ void deleteRelation(ListRelation &LR, adrRelation R);
 void deleteAllRelationOfPlayer(ListRelation &LR, adrPlayer P);
 void showInventory(ListRelation LR, adrPlayer P);
 void showHolders(ListRelation LR, adrItem I);
+void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
 
 #endif

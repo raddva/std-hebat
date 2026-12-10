@@ -6,11 +6,11 @@
 using namespace std;
 
 struct Recipe {
-    string hasil;       // key BST
+    string hasil;       
     int jumlahHasil;
     string bahan1;
     int jml1;
-    string bahan2;      // "-" jika tidak ada
+    string bahan2;      
     int jml2;
 };
 

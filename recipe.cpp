@@ -1,12 +1,9 @@
 #include "recipe.h"
 
-/* I.S. : root sembarang
-   F.S. : BST kosong */
 void createBST(adrRecipe &root) {
     root = NULL;
 }
 
-/* F.S. : mengembalikan node baru berisi x, left = right = NULL */
 adrRecipe createNodeRecipe(Recipe x) {
     adrRecipe N = new nodeRecipe;
     N->info = x;
@@ -15,8 +12,6 @@ adrRecipe createNodeRecipe(Recipe x) {
     return N;
 }
 
-/* I.S. : BST mungkin kosong, node sudah dialokasi
-   F.S. : node masuk ke BST sesuai urutan nama hasil (duplikat diabaikan) */
 void insertRecipe(adrRecipe &root, adrRecipe node) {
     if (root == NULL) {
         root = node;
@@ -27,7 +22,6 @@ void insertRecipe(adrRecipe &root, adrRecipe node) {
     }
 }
 
-/* F.S. : mengembalikan node resep untuk item hasil tertentu, NULL jika tidak ada */
 adrRecipe findRecipe(adrRecipe root, string hasil) {
     adrRecipe res = NULL;
     if (root != NULL) {
@@ -42,8 +36,6 @@ adrRecipe findRecipe(adrRecipe root, string hasil) {
     return res;
 }
 
-/* I.S. : BST terdefinisi
-   F.S. : node dengan key hasil dihapus dari BST (jika ada) */
 void deleteRecipe(adrRecipe &root, string hasil) {
     adrRecipe del, m;
     if (root != NULL) {
@@ -72,8 +64,6 @@ void deleteRecipe(adrRecipe &root, string hasil) {
     }
 }
 
-/* I.S. : BST terdefinisi
-   F.S. : semua resep ditampilkan terurut alfabet (in-order) */
 void showRecipeInOrder(adrRecipe root) {
     if (root != NULL) {
         showRecipeInOrder(root->left);
