@@ -1,38 +1,34 @@
-#ifndef ITEM_H_INCLUDED
-#define ITEM_H_INCLUDED
+#ifndef ITEM_H
+#define ITEM_H
 
 #include <iostream>
-#include "inventory.h"
-#include "statistics.h"
 #include <string>
+#include <cstdlib>
+using namespace std;
 
-using namespace std; 
-
-typedef struct elmItem *adrItem;
-
-struct itemInfo {
-    string itemName;
-    string itemClass;
-    int maxStack; 
-}
-
-struct elmItemStats{ 
-    itemInfo info; 
-    adrItem next;
-    adrItem prev; 
-
-}
-
-struct listItem {
-    adrItem first;
-    adrItem last;
+struct Item {
+    string id;
+    string nama;
+    string tipe;   // "BLOCK" atau "CRAFTED"
 };
 
-void addMaxStack(itemInfo &info);
-void createListItem(listItem &LI);
-adrItem alokasiItem(itemInfo data);
-void insertFirstItem(listItem &LI, adrItem P);
-void insertlastItem(listItem &LI, adrItem p);
-adrItem searchItem(listItem &LI, adrItem p, string Iditem);
+typedef struct elmItem *adrItem;
+struct elmItem {
+    Item info;
+    adrItem next;
+};
+
+struct ListItem {
+    adrItem first;
+};
+
+void createListItem(ListItem &L);
+adrItem createElmItem(Item x);
+void insertFirstItem(ListItem &L, adrItem P);
+adrItem findItemById(ListItem L, string id);
+adrItem findItemByNama(ListItem L, string nama);
+int countBlockItem(ListItem L);
+adrItem pickRandomBlock(ListItem L);
+void showItem(ListItem L);
 
 #endif

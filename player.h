@@ -1,42 +1,31 @@
-#ifndef PLAYER_H_INCLUDED
-#define PLAYER_H_INCLUDED
+#ifndef PLAYER_H
+#define PLAYER_H
 
 #include <iostream>
-#include "inventory.h"
-#include "statistics.h"
 #include <string>
+using namespace std;
 
-using namespace std; 
-
-typedef struct elmPlayer *adrPlayer;
-
-struct playerInfo {
-    string playerName;
-    string account;
-    string password; 
-    // inventory
-    // mobs
-    // stats
-    //
-}
-
-struct elmPlayerStats{ 
-    playerInfo info; 
-    adrPlayer next;
-    adrPlayer prev; 
-
-}
-
-struct listPlayer {
-    adrPlayer first;
-    adrPlayer last;
+struct Player {
+    string id;
+    string nama;
+    int level;
 };
 
-void addMaxStack(playerInfo &info);
-void createListPlayer(listPlayer &LI);
-adrPlayer alokasiPlayer(PlayerInfo data);
-void insertFirstPlayer(listPlayer &LI, adrPlayer P);
-void insertlastPlayer(listPlayer &LI, adrPlayer p);
-adrPlayer searchPlayer(listPlayer &LI, adrPlayer p, string playerName);
+typedef struct elmPlayer *adrPlayer;
+struct elmPlayer {
+    Player info;
+    adrPlayer next;
+};
+
+struct ListPlayer {
+    adrPlayer first;
+};
+
+void createListPlayer(ListPlayer &L);
+adrPlayer createElmPlayer(Player x);
+void insertLastPlayer(ListPlayer &L, adrPlayer P);
+adrPlayer findPlayer(ListPlayer L, string id);
+void deletePlayer(ListPlayer &L, string id, adrPlayer &P);
+void showPlayer(ListPlayer L);
 
 #endif

@@ -1,160 +1,271 @@
-#include"item.h"
-#include "statistics.h"
-#include "inventory.h"
-#include"mod.h"
 #include <iostream>
-
+#include <string>
+#include <cstdlib>
+#include <ctime>
+#include "player.h"
+#include "item.h"
+#include "relation.h"
+#include "recipe.h"
 using namespace std;
-int main() {
-    srand(static_cast<unsigned int>(time(0)));
 
-    ListPlayer LP;
-    createListPlayer(LP);
+void showMenu() {
+    cout << "\n===== MINECRAFT INVENTORY =====" << endl;
+    cout << "1.  Tambah player" << endl;
+    cout << "2.  Hapus player" << endl;
+    cout << "3.  Lihat semua player" << endl;
+    cout << "4.  Mining (dapat block acak)" << endl;
+    cout << "5.  Crafting" << endl;
+    cout << "6.  Lihat inventory player" << endl;
+    cout << "7.  Drop item" << endl;
+    cout << "8.  Transfer item ke player lain" << endl;
+    cout << "9.  Lihat siapa saja yang punya item" << endl;
+    cout << "10. Lihat semua resep (BST in-order)" << endl;
+    cout << "11. Cari resep" << endl;
+    cout << "12. Tambah item master" << endl;
+    cout << "13. Tambah resep" << endl;
+    cout << "14. Lihat item master" << endl;
+    cout << "15. Hapus resep" << endl;
+    cout << "0.  Keluar" << endl;
+    cout << "Pilih: ";
+}
 
-    infotypePlayer p1Data = {"P01", "Steve", 20, 20};
-    infotypePlayer p2Data = {"P02", "Alex", 18, 20};
-    adrPlayer P1 = alokasiPlayer(p1Data);
-    adrPlayer P2 = alokasiPlayer(p2Data);
+void seedItem(ListItem &LI) {
+    string nm[10] = {"Oak_Log", "Cobblestone", "Dirt", "Sand", "Oak_Planks",
+                     "Stick", "Crafting_Table", "Wooden_Pickaxe", "Stone_Pickaxe", "Furnace"};
+    string tp[10] = {"BLOCK", "BLOCK", "BLOCK", "BLOCK", "CRAFTED",
+                     "CRAFTED", "CRAFTED", "CRAFTED", "CRAFTED", "CRAFTED"};
+    int i;
+    Item x;
+    for (i = 0; i < 10; i++) {
+        x.id = "I" + to_string(i + 1);
+        x.nama = nm[i];
+        x.tipe = tp[i];
+        insertFirstItem(LI, createElmItem(x));
+    }
+}
 
-    insertFirstPlayer(LP, P1);
-    insertFirstPlayer(LP, P2);
+void seedRecipe(adrRecipe &root) {
+    Recipe r;
+    r = {"Oak_Planks", 4, "Oak_Log", 1, "-", 0};
+    insertRecipe(root, createNodeRecipe(r));
+    r = {"Stick", 4, "Oak_Planks", 2, "-", 0};
+    insertRecipe(root, createNodeRecipe(r));
+    r = {"Crafting_Table", 1, "Oak_Planks", 4, "-", 0};
+    insertRecipe(root, createNodeRecipe(r));
+    r = {"Wooden_Pickaxe", 1, "Oak_Planks", 3, "Stick", 2};
+    insertRecipe(root, createNodeRecipe(r));
+    r = {"Stone_Pickaxe", 1, "Cobblestone", 3, "Stick", 2};
+    insertRecipe(root, createNodeRecipe(r));
+    r = {"Furnace", 1, "Cobblestone", 8, "-", 0};
+    insertRecipe(root, createNodeRecipe(r));
+}
 
-    infotypeInventory inv1 = {"INV01", "Diamond Sword", "Weapon", 1, 0, 1, 12, 0};
-    infotypeInventory inv2 = {"INV02", "Oak Planks", "Block", 64, 15, 100, 45, 2};
-    infotypeInventory inv3 = {"INV03", "Grass Block", "Block", 32, 40, 0, 7, 1};
-
-    adrInventory I1 = alokasiInventory(inv1);
-    adrInventory I2 = alokasiInventory(inv2);
-    adrInventory I3 = alokasiInventory(inv3);
-
-    insertLastInventory(P1, I1);
-    insertLastInventory(P1, I2);
-    insertLastInventory(P1, I3);
-
-    infotypeDetail d1 = {"D01", "Base Diamond Blade", 5, 1561, 7};
-    infotypeDetail d2 = {"D02", "Enchantment: Sharpness II", 5, 1561, 3};
-    infotypeDetail d3 = {"D03", "Building Material", 0, 0, 0};
-    infotypeDetail d4 = {"D04", "Natural Terrain Block", 0, 0, 0};
-
-    insertFirstDetail(I1, alokasiDetail(d1));
-    insertFirstDetail(I1, alokasiDetail(d2));
-    insertFirstDetail(I2, alokasiDetail(d3));
-    insertFirstDetail(I3, alokasiDetail(d4));
-
-    infotypeInventory inv4 = {"INV04", "Iron Pickaxe", "Tool", 1, 0, 2, 8, 0};
-    adrInventory I4 = alokasiInventory(inv4);
-    insertLastInventory(P2, I4);
-    insertFirstDetail(I4, alokasiDetail({"D05", "Base Iron Head", 250, 250, 4}));
-
-    int pilihan = -1;
-    while (pilihan != 0) {
-        cout << "\n=== MAIN MENU ===\n";
-        cout << "1. Show All Players, Inventory & Detail Item\n";
-        cout << "2. Tambah Player\n";
-        cout << "3. Tambah Item ke Inventory Player\n";
-        cout << "4. Tambah Detail Item \n";
-        cout << "5. Tambah Mobs\n";
-        cout << "6. Craft / Mine Tambahan Stok Item\n";
-        cout << "7. Heal Health Bar Player\n";
-        cout << "8. Hapus Item dari Inventory Player\n";
-        cout << "9. Hapus Player beserta Seluruh Inventory\n";
-        cout << "0. Keluar\n";
-        cout << "Pilih menu: ";
-        cin >> pilihan;
-
-        if (pilihan == 1) {
-            showAllData(LP);
-        } else if (pilihan == 2) {
-            infotypePlayer pBaru;
-            cout << "ID Player       : "; cin >> pBaru.idPlayer;
-            cout << "Username        : "; cin >> pBaru.username;
-            cout << "Max Health (HP) : "; cin >> pBaru.maxHealth;
-            pBaru.health = pBaru.maxHealth;
-            insertFirstPlayer(LP, alokasiPlayer(pBaru));
-            cout << "Player berhasil ditambahkan!\n";
-        } else if (pilihan == 3) {
-            string idP;
-            cout << "Masukkan ID Player tujuan: "; cin >> idP;
-            adrPlayer targetP = searchPlayer(LP, idP);
-            if (targetP != nullptr) {
-                infotypeInventory invBaru;
-                cout << "ID Inventory               : "; cin >> invBaru.idInv;
-                cout << "Nama Item (tanpa spasi)    : "; cin >> invBaru.namaItem;
-                cout << "Kategori (Block/Weapon/Tool): "; cin >> invBaru.kategori;
-                cout << "Jumlah awal                : "; cin >> invBaru.jumlah;
-                invBaru.timesMined = 0;
-                invBaru.timesCrafted = 1;
-                invBaru.timesUsed = 0;
-                invBaru.timesDropped = 0;
-                insertLastInventory(targetP, alokasiInventory(invBaru));
-                cout << "Item berhasil ditambahkan ke inventory " << targetP->info.username << "!\n";
-            } else {
-                cout << "Player tidak ditemukan!\n";
-            }
-        } else if (pilihan == 4) {
-            string idP, idI;
-            cout << "Masukkan ID Player    : "; cin >> idP;
-            adrPlayer targetP = searchPlayer(LP, idP);
-            if (targetP != nullptr) {
-                cout << "Masukkan ID Inventory : "; cin >> idI;
-                adrInventory targetI = searchInventory(targetP, idI);
-                if (targetI != nullptr) {
-                    infotypeDetail detBaru;
-                    cout << "ID Detail                   : "; cin >> detBaru.idDetail;
-                    cout << "Nama Atribut (tanpa spasi)  : "; cin >> detBaru.namaAtribut;
-                    cout << "Max Durability (0 jika Block): "; cin >> detBaru.maxDurability;
-                    detBaru.durability = detBaru.maxDurability;
-                    cout << "Poin Damage                 : "; cin >> detBaru.damage;
-                    insertFirstDetail(targetI, alokasiDetail(detBaru));
-                    cout << "Detail item berhasil ditambahkan!\n";
-                } else {
-                    cout << "Inventory tidak ditemukan!\n";
-                }
-            } else {
-                cout << "Player tidak ditemukan!\n";
-            }
-        } else if (pilihan == 5) {
-            string idAtk, idTgt, idI;
-            cout << "ID Player Pengguna Item              : "; cin >> idAtk;
-            cout << "ID Player Target (isi '-' jika Block): "; cin >> idTgt;
-            cout << "ID Inventory Item yang digunakan     : "; cin >> idI;
-            useOrAttackItem(LP, idAtk, idTgt, idI);
-        } else if (pilihan == 6) {
-            string idP, idI;
-            int qty, mode;
-            cout << "ID Player   : "; cin >> idP;
-            cout << "ID Inventory: "; cin >> idI;
-            cout << "Jumlah      : "; cin >> qty;
-            cout << "Sumber (1 = Crafted, 0 = Mined): "; cin >> mode;
-            tambahStokItem(LP, idP, idI, qty, (mode == 1));
-        } else if (pilihan == 7) {
-            string idP;
-            int hp;
-            cout << "ID Player        : "; cin >> idP;
-            cout << "Jumlah Heal (HP) : "; cin >> hp;
-            healPlayer(LP, idP, hp);
-        } else if (pilihan == 8) {
-            string idP, idI;
-            cout << "ID Player   : "; cin >> idP;
-            adrPlayer targetP = searchPlayer(LP, idP);
-            if (targetP != nullptr) {
-                cout << "ID Inventory yang dihapus: "; cin >> idI;
-                deleteInventoryByID(targetP, idI);
-                cout << "Proses penghapusan item selesai.\n";
-            } else {
-                cout << "Player tidak ditemukan!\n";
-            }
-        } else if (pilihan == 9) {
-            string idP;
-            cout << "ID Player yang dihapus: "; cin >> idP;
-            deletePlayerByID(LP, idP);
-            cout << "Proses penghapusan player selesai.\n";
-        } else if (pilihan == 0) {
-            cout << "Keluar dari program.\n";
+void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
+               string hasil, int kali, int &status) {
+    adrRecipe T = findRecipe(root, hasil);
+    adrItem iHasil, iB1, iB2;
+    bool ok;
+    status = 0;
+    if (T == NULL) {
+        status = 1;
+    } else {
+        iHasil = findItemByNama(LI, T->info.hasil);
+        iB1 = findItemByNama(LI, T->info.bahan1);
+        iB2 = NULL;
+        if (T->info.bahan2 != "-") {
+            iB2 = findItemByNama(LI, T->info.bahan2);
+        }
+        if (iHasil == NULL || iB1 == NULL || (T->info.bahan2 != "-" && iB2 == NULL)) {
+            status = 2;
+        } else if (getJumlah(LR, P, iB1) < T->info.jml1 * kali ||
+                   (iB2 != NULL && getJumlah(LR, P, iB2) < T->info.jml2 * kali)) {
+            status = 3;
         } else {
-            cout << "Pilihan menu tidak valid.\n";
+            removeFromInventory(LR, P, iB1, T->info.jml1 * kali, ok);
+            if (iB2 != NULL) {
+                removeFromInventory(LR, P, iB2, T->info.jml2 * kali, ok);
+            }
+            addToInventory(LR, P, iHasil, T->info.jumlahHasil * kali);
         }
     }
+}
 
+int main() {
+    ListPlayer LP;
+    ListItem LI;
+    ListRelation LR;
+    adrRecipe root;
+
+    int pilih = -1;
+    string id, id2, nama, tipe;
+    int qty, status;
+    bool ok;
+    adrPlayer P, P2;
+    adrItem I;
+    Player pl;
+    Item it;
+    Recipe rc;
+
+    srand(time(NULL));
+    createListPlayer(LP);
+    createListItem(LI);
+    createListRelation(LR);
+    createBST(root);
+    seedItem(LI);
+    seedRecipe(root);
+
+    while (pilih != 0) {
+        showMenu();
+        cin >> pilih;
+
+        if (pilih == 1) {
+            cout << "ID player   : "; cin >> pl.id;
+            cout << "Nama player : "; cin >> pl.nama;
+            pl.level = 1;
+            if (findPlayer(LP, pl.id) == NULL) {
+                insertLastPlayer(LP, createElmPlayer(pl));
+                cout << "Player ditambahkan." << endl;
+            } else {
+                cout << "ID sudah dipakai." << endl;
+            }
+        } else if (pilih == 2) {
+            cout << "ID player: "; cin >> id;
+            deletePlayer(LP, id, P);
+            if (P != NULL) {
+                deleteAllRelationOfPlayer(LR, P);
+                delete P;
+                cout << "Player & inventory-nya dihapus." << endl;
+            } else {
+                cout << "Player tidak ditemukan." << endl;
+            }
+        } else if (pilih == 3) {
+            showPlayer(LP);
+        } else if (pilih == 4) {
+            cout << "ID player: "; cin >> id;
+            P = findPlayer(LP, id);
+            I = pickRandomBlock(LI);
+            if (P == NULL) {
+                cout << "Player tidak ditemukan." << endl;
+            } else if (I == NULL) {
+                cout << "Tidak ada item BLOCK di master." << endl;
+            } else {
+                qty = rand() % 3 + 1;
+                addToInventory(LR, P, I, qty);
+                cout << P->info.nama << " mendapat " << I->info.nama << " x" << qty << endl;
+            }
+        } else if (pilih == 5) {
+            cout << "ID player: "; cin >> id;
+            cout << "Nama item yang di-craft: "; cin >> nama;
+            cout << "Berapa kali craft: "; cin >> qty;
+            P = findPlayer(LP, id);
+            if (P == NULL) {
+                cout << "Player tidak ditemukan." << endl;
+            } else {
+                craftItem(root, LI, LR, P, nama, qty, status);
+                if (status == 0) {
+                    cout << "Crafting berhasil!" << endl;
+                } else if (status == 1) {
+                    cout << "Resep tidak ada di BST." << endl;
+                } else if (status == 2) {
+                    cout << "Item master untuk resep ini belum lengkap." << endl;
+                } else {
+                    cout << "Bahan tidak cukup." << endl;
+                }
+            }
+        } else if (pilih == 6) {
+            cout << "ID player: "; cin >> id;
+            P = findPlayer(LP, id);
+            if (P != NULL) {
+                showInventory(LR, P);
+            } else {
+                cout << "Player tidak ditemukan." << endl;
+            }
+        } else if (pilih == 7) {
+            cout << "ID player: "; cin >> id;
+            cout << "Nama item: "; cin >> nama;
+            cout << "Jumlah   : "; cin >> qty;
+            P = findPlayer(LP, id);
+            I = findItemByNama(LI, nama);
+            if (P == NULL || I == NULL) {
+                cout << "Player/item tidak ditemukan." << endl;
+            } else {
+                removeFromInventory(LR, P, I, qty, ok);
+                if (ok) {
+                    cout << "Item di-drop." << endl;
+                } else {
+                    cout << "Jumlah item tidak cukup." << endl;
+                }
+            }
+        } else if (pilih == 8) {
+            cout << "ID pengirim: "; cin >> id;
+            cout << "ID penerima: "; cin >> id2;
+            cout << "Nama item  : "; cin >> nama;
+            cout << "Jumlah     : "; cin >> qty;
+            P = findPlayer(LP, id);
+            P2 = findPlayer(LP, id2);
+            I = findItemByNama(LI, nama);
+            if (P == NULL || P2 == NULL || I == NULL || P == P2) {
+                cout << "Data transfer tidak valid." << endl;
+            } else {
+                removeFromInventory(LR, P, I, qty, ok);
+                if (ok) {
+                    addToInventory(LR, P2, I, qty);
+                    cout << "Transfer berhasil." << endl;
+                } else {
+                    cout << "Jumlah item tidak cukup." << endl;
+                }
+            }
+        } else if (pilih == 9) {
+            cout << "Nama item: "; cin >> nama;
+            I = findItemByNama(LI, nama);
+            if (I != NULL) {
+                showHolders(LR, I);
+            } else {
+                cout << "Item tidak ditemukan." << endl;
+            }
+        } else if (pilih == 10) {
+            cout << "== Daftar Resep ==" << endl;
+            showRecipeInOrder(root);
+        } else if (pilih == 11) {
+            cout << "Nama item hasil: "; cin >> nama;
+            adrRecipe T = findRecipe(root, nama);
+            if (T != NULL) {
+                cout << T->info.hasil << " x" << T->info.jumlahHasil << " <= "
+                     << T->info.jml1 << " " << T->info.bahan1;
+                if (T->info.bahan2 != "-") {
+                    cout << " + " << T->info.jml2 << " " << T->info.bahan2;
+                }
+                cout << endl;
+            } else {
+                cout << "Resep tidak ditemukan." << endl;
+            }
+        } else if (pilih == 12) {
+            cout << "ID item : "; cin >> it.id;
+            cout << "Nama    : "; cin >> it.nama;
+            cout << "Tipe (BLOCK/CRAFTED): "; cin >> it.tipe;
+            if (findItemById(LI, it.id) == NULL && findItemByNama(LI, it.nama) == NULL) {
+                insertFirstItem(LI, createElmItem(it));
+                cout << "Item ditambahkan." << endl;
+            } else {
+                cout << "ID/nama item sudah ada." << endl;
+            }
+        } else if (pilih == 13) {
+            cout << "Format: hasil jmlHasil bahan1 jml1 bahan2 jml2 (bahan2 '-' jika tidak ada)" << endl;
+            cin >> rc.hasil >> rc.jumlahHasil >> rc.bahan1 >> rc.jml1 >> rc.bahan2 >> rc.jml2;
+            if (findRecipe(root, rc.hasil) == NULL) {
+                insertRecipe(root, createNodeRecipe(rc));
+                cout << "Resep ditambahkan." << endl;
+            } else {
+                cout << "Resep untuk item ini sudah ada." << endl;
+            }
+        } else if (pilih == 14) {
+            showItem(LI);
+        } else if (pilih == 15) {
+            cout << "Nama item hasil: "; cin >> nama;
+            deleteRecipe(root, nama);
+            cout << "Jika ada, resep sudah dihapus." << endl;
+        }
+    }
+    cout << "Sampai jumpa!" << endl;
     return 0;
 }

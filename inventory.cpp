@@ -1,7 +1,6 @@
 #include"item.h"
 #include "statistics.h"
 #include "inventory.h"
-#include"mod.h"
 
 void createListPlayer(ListPlayer &LP) {
     LP.first = nullptr;
@@ -238,10 +237,10 @@ void showAllData(ListPlayer LP) {
                 while (I != nullptr) {
                     cout << "   +--- [ITEM] (" << I->info.idInv << ") " << I->info.namaItem
                          << " [" << I->info.kategori << "] x" << I->info.jumlah << "\n";
-                    cout << "   |    Stats -> Mined: " << I->info.timesMined
-                         << " | Crafted: " << I->info.timesCrafted
-                         << " | Used: " << I->info.timesUsed
-                         << " | Dropped: " << I->info.timesDropped << "\n";
+                    cout << "   |    Stats -> Mined: " << I->info.tMined
+                         << " | Crafted: " << I->info.tCrafted
+                         << " | Used: " << I->info.tUsed
+                         << " | Dropped: " << I->info.tDropped << "\n";
 
                     if (I->firstDetail == nullptr) {
                         cout << "   |      * Tidak ada detail atribut khusus.\n";
@@ -288,9 +287,9 @@ void useOrAttackItem(ListPlayer &LP, string idAttacker, string idTarget, string 
         if (item == nullptr) {
             cout << "Item tidak ditemukan di inventory " << attacker->info.username << "!\n";
         } else {
-            item->info.timesUsed = item->info.timesUsed + 1;
+            item->info.tUsed = item->info.tUsed + 1;
             cout << attacker->info.username << " menggunakan " << item->info.namaItem
-                 << " (Total Used: " << item->info.timesUsed << ").\n";
+                 << " (Total Used: " << item->info.tUsed << ").\n";
 
             if (item->info.kategori == "Block") {
                 item->info.jumlah = item->info.jumlah - 1;
@@ -349,9 +348,9 @@ void tambahStokItem(ListPlayer &LP, string idPlayer, string idInv, int qty, bool
         if (I != nullptr) {
             I->info.jumlah = I->info.jumlah + qty;
             if (isCrafted) {
-                I->info.timesCrafted = I->info.timesCrafted + qty;
+                I->info.tCrafted = I->info.tCrafted + qty;
             } else {
-                I->info.timesMined = I->info.timesMined + qty;
+                I->info.tMined = I->info.tMined + qty;
             }
             cout << "Berhasil menambah " << qty << " " << I->info.namaItem
                  << " ke inventory " << P->info.username << ".\n";
