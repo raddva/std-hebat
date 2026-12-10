@@ -8,7 +8,7 @@
 #include "recipe.h"
 using namespace std;
 
-void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
+void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
     string idP[4] = {"P01", "P02", "P03", "P04"};
     string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
     int i;
@@ -138,7 +138,9 @@ int main() {
     createListRelation(LR);
     createBST(root);
     seedItem(LI);
-    seedRecipe(root);
+    seedRecipe(root); 
+    seedPlayer(LP, LI, LR);
+
 
     while (pilih != 0) {
         showMenu();
