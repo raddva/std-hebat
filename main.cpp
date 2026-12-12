@@ -4,37 +4,23 @@
 #include <ctime>
 #include "player.h"
 #include "item.h"
-#include "relation.h"
+#include "relasi.h"
 #include "recipe.h"
 using namespace std;
 
-void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
-    string idP[4] = {"P01", "P02", "P03", "P04"};
-    string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
-    int i;
-    Player x;
-    for (i = 0; i < 4; i++) {
-        x.id = idP[i];
-        x.nama = nmP[i];
-        x.level = 1;
-        insertLastPlayer(LP, createElmPlayer(x));
+bool bacaInt(int &x) {
+    bool ok;
+    string sisa;
+    cin >> x;
+    ok = !cin.fail();
+    if (!ok && !cin.eof()) {
+        cin.clear();
+        getline(cin, sisa);
     }
-    // Steve
-    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Oak_Log"), 10);
-    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Cobblestone"), 12);
-    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Dirt"), 20);
-    // Alex
-    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Oak_Planks"), 8);
-    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Stick"), 4);
-    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Cobblestone"), 5);
-    // Herobrine (P03) sengaja kosong
-    // Notch
-    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Oak_Log"), 3);
-    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Cobblestone"), 9);
-    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Sand"), 6);
+    return ok;
 }
 
-void showMenu() {
+void showMenu(bool admin) {
     cout << "\n===== MINECRAFT INVENTORY =====" << endl;
     cout << "1.  Tambah player" << endl;
     cout << "2.  Hapus player" << endl;
@@ -47,8 +33,10 @@ void showMenu() {
     cout << "9.  Lihat siapa saja yang punya item" << endl;
     cout << "10. Lihat semua resep (BST in-order)" << endl;
     cout << "11. Cari resep" << endl;
-    cout << "12. Tambah item master" << endl;
-    cout << "13. Tambah resep" << endl;
+    if (admin) {
+        cout << "12. Tambah item master" << endl;
+        cout << "13. Tambah resep" << endl;
+    }
     cout << "14. Lihat item master" << endl;
     cout << "15. Hapus resep" << endl;
     cout << "0.  Keluar" << endl;
@@ -86,13 +74,37 @@ void seedRecipe(adrRecipe &root) {
     insertRecipe(root, createNodeRecipe(r));
 }
 
-void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
+void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
+    string idP[4] = {"P01", "P02", "P03", "P04"};
+    string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
+    int i;
+    Player x;
+    for (i = 0; i < 4; i++) {
+        x.id = idP[i];
+        x.nama = nmP[i];
+        x.level = 1;
+        insertLastPlayer(LP, createElmPlayer(x));
+    }
+    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Oak_Log"), 10);
+    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Cobblestone"), 12);
+    addToInventory(LR, findPlayer(LP, "P01"), findItemByNama(LI, "Dirt"), 20);
+    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Oak_Planks"), 8);
+    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Stick"), 4);
+    addToInventory(LR, findPlayer(LP, "P02"), findItemByNama(LI, "Cobblestone"), 5);
+    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Oak_Log"), 3);
+    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Cobblestone"), 9);
+    addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Sand"), 6);
+}
+
+void craftItem(adrRecipe root, ListItem LI, ListRelasi &LR, adrPlayer P,
                string hasil, int kali, int &status) {
     adrRecipe T = findRecipe(root, hasil);
     adrItem iHasil, iB1, iB2;
     bool ok;
     status = 0;
-    if (T == NULL) {
+    if (kali < 1 || kali > MAX_STACK) {
+        status = 4;
+    } else if (T == NULL) {
         status = 1;
     } else {
         iHasil = findItemByNama(LI, T->info.hasil);
@@ -106,6 +118,8 @@ void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
         } else if (getJumlah(LR, P, iB1) < T->info.jml1 * kali ||
                    (iB2 != NULL && getJumlah(LR, P, iB2) < T->info.jml2 * kali)) {
             status = 3;
+        } else if (getJumlah(LR, P, iHasil) + T->info.jumlahHasil * kali > MAX_STACK) {
+            status = 5;
         } else {
             removeFromInventory(LR, P, iB1, T->info.jml1 * kali, ok);
             if (iB2 != NULL) {
@@ -119,12 +133,14 @@ void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
 int main() {
     ListPlayer LP;
     ListItem LI;
-    ListRelation LR;
+    ListRelasi LR;
     adrRecipe root;
 
+    bool modeAdmin = false;
+
     int pilih = -1;
-    string id, id2, nama, tipe;
-    int qty, status;
+    string id, id2, nama;
+    int qty, status, ditambah;
     bool ok;
     adrPlayer P, P2;
     adrItem I;
@@ -135,18 +151,22 @@ int main() {
     srand(time(NULL));
     createListPlayer(LP);
     createListItem(LI);
-    createListRelation(LR);
+    createListRelasi(LR);
     createBST(root);
     seedItem(LI);
-    seedRecipe(root); 
+    seedRecipe(root);
     seedPlayer(LP, LI, LR);
 
-
     while (pilih != 0) {
-        showMenu();
-        cin >> pilih;
-
-        if (pilih == 1) {
+        showMenu(modeAdmin);
+        if (!bacaInt(pilih)) {
+            if (cin.eof()) {
+                pilih = 0;
+            } else {
+                pilih = -1;
+                cout << "Input menu harus berupa angka." << endl;
+            }
+        } else if (pilih == 1) {
             cout << "ID player   : "; cin >> pl.id;
             cout << "Nama player : "; cin >> pl.nama;
             pl.level = 1;
@@ -160,7 +180,7 @@ int main() {
             cout << "ID player: "; cin >> id;
             deletePlayer(LP, id, P);
             if (P != NULL) {
-                deleteAllRelationOfPlayer(LR, P);
+                deleteAllRelasiOfPlayer(LR, P);
                 delete P;
                 cout << "Player & inventory-nya dihapus." << endl;
             } else {
@@ -178,26 +198,44 @@ int main() {
                 cout << "Tidak ada item BLOCK di master." << endl;
             } else {
                 qty = rand() % 3 + 1;
-                addToInventory(LR, P, I, qty);
-                cout << P->info.nama << " mendapat " << I->info.nama << " x" << qty << endl;
+                addToInventoryLimit(LR, P, I, qty, ditambah);
+                if (ditambah == 0) {
+                    cout << "Slot " << I->info.nama << " sudah penuh (maks "
+                         << MAX_STACK << "), hasil mining hilang." << endl;
+                } else {
+                    cout << P->info.nama << " mendapat " << I->info.nama << " x" << ditambah;
+                    if (ditambah < qty) {
+                        cout << " (sebagian hilang, slot penuh)";
+                    }
+                    cout << endl;
+                }
             }
         } else if (pilih == 5) {
             cout << "ID player: "; cin >> id;
             cout << "Nama item yang di-craft: "; cin >> nama;
-            cout << "Berapa kali craft: "; cin >> qty;
-            P = findPlayer(LP, id);
-            if (P == NULL) {
-                cout << "Player tidak ditemukan." << endl;
+            cout << "Berapa kali craft: ";
+            if (!bacaInt(qty)) {
+                cout << "Jumlah harus berupa angka yang valid." << endl;
             } else {
-                craftItem(root, LI, LR, P, nama, qty, status);
-                if (status == 0) {
-                    cout << "Crafting berhasil!" << endl;
-                } else if (status == 1) {
-                    cout << "Resep tidak ada di BST." << endl;
-                } else if (status == 2) {
-                    cout << "Item master untuk resep ini belum lengkap." << endl;
+                P = findPlayer(LP, id);
+                if (P == NULL) {
+                    cout << "Player tidak ditemukan." << endl;
                 } else {
-                    cout << "Bahan tidak cukup." << endl;
+                    craftItem(root, LI, LR, P, nama, qty, status);
+                    if (status == 0) {
+                        cout << "Crafting berhasil!" << endl;
+                    } else if (status == 1) {
+                        cout << "Resep tidak ada di BST." << endl;
+                    } else if (status == 2) {
+                        cout << "Item master untuk resep ini belum lengkap." << endl;
+                    } else if (status == 3) {
+                        cout << "Bahan tidak cukup." << endl;
+                    } else if (status == 4) {
+                        cout << "Jumlah craft harus 1 sampai " << MAX_STACK << "." << endl;
+                    } else {
+                        cout << "Hasil crafting melebihi batas " << MAX_STACK
+                             << " per item, dibatalkan." << endl;
+                    }
                 }
             }
         } else if (pilih == 6) {
@@ -211,36 +249,49 @@ int main() {
         } else if (pilih == 7) {
             cout << "ID player: "; cin >> id;
             cout << "Nama item: "; cin >> nama;
-            cout << "Jumlah   : "; cin >> qty;
-            P = findPlayer(LP, id);
-            I = findItemByNama(LI, nama);
-            if (P == NULL || I == NULL) {
-                cout << "Player/item tidak ditemukan." << endl;
+            cout << "Jumlah   : ";
+            if (!bacaInt(qty)) {
+                cout << "Jumlah harus berupa angka yang valid." << endl;
+            } else if (qty <= 0) {
+                cout << "Jumlah harus lebih dari 0." << endl;
             } else {
-                removeFromInventory(LR, P, I, qty, ok);
-                if (ok) {
-                    cout << "Item di-drop." << endl;
+                P = findPlayer(LP, id);
+                I = findItemByNama(LI, nama);
+                if (P == NULL || I == NULL) {
+                    cout << "Player/item tidak ditemukan." << endl;
                 } else {
-                    cout << "Jumlah item tidak cukup." << endl;
+                    removeFromInventory(LR, P, I, qty, ok);
+                    if (ok) {
+                        cout << "Item di-drop." << endl;
+                    } else {
+                        cout << "Jumlah item tidak cukup." << endl;
+                    }
                 }
             }
         } else if (pilih == 8) {
             cout << "ID pengirim: "; cin >> id;
             cout << "ID penerima: "; cin >> id2;
             cout << "Nama item  : "; cin >> nama;
-            cout << "Jumlah     : "; cin >> qty;
-            P = findPlayer(LP, id);
-            P2 = findPlayer(LP, id2);
-            I = findItemByNama(LI, nama);
-            if (P == NULL || P2 == NULL || I == NULL || P == P2) {
-                cout << "Data transfer tidak valid." << endl;
+            cout << "Jumlah     : ";
+            if (!bacaInt(qty)) {
+                cout << "Jumlah harus berupa angka yang valid." << endl;
+            } else if (qty <= 0) {
+                cout << "Jumlah harus lebih dari 0." << endl;
             } else {
-                removeFromInventory(LR, P, I, qty, ok);
-                if (ok) {
+                P = findPlayer(LP, id);
+                P2 = findPlayer(LP, id2);
+                I = findItemByNama(LI, nama);
+                if (P == NULL || P2 == NULL || I == NULL || P == P2) {
+                    cout << "Data transfer tidak valid." << endl;
+                } else if (getJumlah(LR, P, I) < qty) {
+                    cout << "Jumlah item tidak cukup." << endl;
+                } else if (qty > MAX_STACK - getJumlah(LR, P2, I)) {
+                    cout << "Inventory penerima tidak muat (maks " << MAX_STACK
+                         << " per item), transfer dibatalkan." << endl;
+                } else {
+                    removeFromInventory(LR, P, I, qty, ok);
                     addToInventory(LR, P2, I, qty);
                     cout << "Transfer berhasil." << endl;
-                } else {
-                    cout << "Jumlah item tidak cukup." << endl;
                 }
             }
         } else if (pilih == 9) {
@@ -267,20 +318,31 @@ int main() {
             } else {
                 cout << "Resep tidak ditemukan." << endl;
             }
-        } else if (pilih == 12) {
+        } else if (pilih == 12 && modeAdmin) {
             cout << "ID item : "; cin >> it.id;
             cout << "Nama    : "; cin >> it.nama;
-            cout << "Tipe (BLOCK/CRAFTED): "; cin >> it.tipe;
+            it.tipe = "BLOCK";   // item baru hanya boleh BLOCK
             if (findItemById(LI, it.id) == NULL && findItemByNama(LI, it.nama) == NULL) {
                 insertFirstItem(LI, createElmItem(it));
-                cout << "Item ditambahkan." << endl;
+                cout << "Item BLOCK ditambahkan." << endl;
             } else {
                 cout << "ID/nama item sudah ada." << endl;
             }
-        } else if (pilih == 13) {
+        } else if (pilih == 13 && modeAdmin) {
             cout << "Format: hasil jmlHasil bahan1 jml1 bahan2 jml2 (bahan2 '-' jika tidak ada)" << endl;
             cin >> rc.hasil >> rc.jumlahHasil >> rc.bahan1 >> rc.jml1 >> rc.bahan2 >> rc.jml2;
-            if (findRecipe(root, rc.hasil) == NULL) {
+            if (cin.fail()) {
+                if (!cin.eof()) {
+                    cin.clear();
+                    getline(cin, nama);
+                }
+                cout << "Format resep tidak valid." << endl;
+            } else if (rc.jumlahHasil < 1 || rc.jumlahHasil > MAX_STACK ||
+                       rc.jml1 < 1 || rc.jml1 > MAX_STACK ||
+                       (rc.bahan2 == "-" && rc.jml2 != 0) ||
+                       (rc.bahan2 != "-" && (rc.jml2 < 1 || rc.jml2 > MAX_STACK))) {
+                cout << "Jumlah pada resep harus 1 sampai " << MAX_STACK << "." << endl;
+            } else if (findRecipe(root, rc.hasil) == NULL) {
                 insertRecipe(root, createNodeRecipe(rc));
                 cout << "Resep ditambahkan." << endl;
             } else {
@@ -292,6 +354,8 @@ int main() {
             cout << "Nama item hasil: "; cin >> nama;
             deleteRecipe(root, nama);
             cout << "Jika ada, resep sudah dihapus." << endl;
+        } else if (pilih != 0) {
+            cout << "Menu tidak tersedia." << endl;
         }
     }
     cout << "Sampai jumpa!" << endl;
