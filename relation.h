@@ -10,6 +10,7 @@
 #include "item.h"
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 const int MAX_STACK = 64;
 
 typedef struct elmRelation *adrRelation;
@@ -18,6 +19,10 @@ struct elmRelation {
     adrItem item;
     int jumlah;
 =======
+=======
+const int MAX_STACK = 64;
+
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
 typedef struct elmRelation *adrRelation;
 struct elmRelation {
     adrPlayer player;
@@ -43,7 +48,11 @@ void deleteAllRelationOfPlayer(ListRelation &LR, adrPlayer P);
 void showInventory(ListRelation LR, adrPlayer P);
 void showHolders(ListRelation LR, adrItem I);
 <<<<<<< HEAD
+<<<<<<< HEAD
 void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
+=======
+void addToInventoryLimit(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
 
 #endif
 =======

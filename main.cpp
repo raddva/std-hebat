@@ -4,11 +4,14 @@
 #include <ctime>
 #include "player.h"
 #include "item.h"
-#include "relation.h"
+#include "relasi.h"
 #include "recipe.h"
 using namespace std;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
 bool bacaInt(int &x) {
     bool ok;
     string sisa;
@@ -17,6 +20,7 @@ bool bacaInt(int &x) {
     if (!ok && !cin.eof()) {
         cin.clear();
         getline(cin, sisa);
+<<<<<<< HEAD
 =======
 void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
     string idP[4] = {"P01", "P02", "P03", "P04"};
@@ -29,6 +33,8 @@ void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
         x.level = 1;
         insertLastPlayer(LP, createElmPlayer(x));
 >>>>>>> 2b29ca3 (awokawokaw jancok)
+=======
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
     }
     return ok;
 }
@@ -49,6 +55,7 @@ void showMenu(bool admin) {
     if (admin) {
         cout << "12. Tambah item master" << endl;
         cout << "13. Tambah resep" << endl;
+<<<<<<< HEAD
         cout << "14. Lihat item master" << endl;
         cout << "15. Hapus resep" << endl;
         cout << "16. Keluar dari mode admint" << endl;
@@ -59,6 +66,13 @@ void showMenu(bool admin) {
         cout << "0.  Keluar" << endl;
         cout << "Pilih: ";
     }
+=======
+    }
+    cout << "14. Lihat item master" << endl;
+    cout << "15. Hapus resep" << endl;
+    cout << "0.  Keluar" << endl;
+    cout << "Pilih: ";
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
 }
 
 void seedItem(ListItem &LI) {
@@ -92,7 +106,11 @@ void seedRecipe(adrRecipe &root) {
     insertRecipe(root, createNodeRecipe(r));
 }
 
+<<<<<<< HEAD
 void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
+=======
+void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
     string idP[4] = {"P01", "P02", "P03", "P04"};
     string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
     int i;
@@ -114,7 +132,11 @@ void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
     addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Sand"), 6);
 }
 
+<<<<<<< HEAD
 void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
+=======
+void craftItem(adrRecipe root, ListItem LI, ListRelasi &LR, adrPlayer P,
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
                string hasil, int kali, int &status) {
     adrRecipe T = findRecipe(root, hasil);
     adrItem iHasil, iB1, iB2;
@@ -162,7 +184,7 @@ bool adminValidationMenu(){
 int main() {
     ListPlayer LP;
     ListItem LI;
-    ListRelation LR;
+    ListRelasi LR;
     adrRecipe root;
 
     bool modeAdmin = false;
@@ -180,9 +202,10 @@ int main() {
     srand(time(NULL));
     createListPlayer(LP);
     createListItem(LI);
-    createListRelation(LR);
+    createListRelasi(LR);
     createBST(root);
     seedItem(LI);
+<<<<<<< HEAD
 <<<<<<< HEAD
     seedRecipe(root);
     seedPlayer(LP, LI, LR);
@@ -192,6 +215,11 @@ int main() {
 
 >>>>>>> 2b29ca3 (awokawokaw jancok)
 
+=======
+    seedRecipe(root);
+    seedPlayer(LP, LI, LR);
+
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
     while (pilih != 0) {
         showMenu(modeAdmin);
         if (!bacaInt(pilih)) {
@@ -215,7 +243,7 @@ int main() {
             cout << "ID player: "; cin >> id;
             deletePlayer(LP, id, P);
             if (P != NULL) {
-                deleteAllRelationOfPlayer(LR, P);
+                deleteAllRelasiOfPlayer(LR, P);
                 delete P;
                 cout << "Player & inventory-nya dihapus." << endl;
             } else {
@@ -389,6 +417,7 @@ int main() {
             cout << "Nama item hasil: "; cin >> nama;
             deleteRecipe(root, nama);
             cout << "Jika ada, resep sudah dihapus." << endl;
+<<<<<<< HEAD
         } else if (pilih == 16 && modeAdmin){
             cout << "Anda kembali menjadi rakyat biasa" << endl ;
             modeAdmin = false; 
@@ -400,6 +429,9 @@ int main() {
             cout << "HmmMmmmmmmmm Suspicious" << endl;
           }
         }else if (pilih != 0) {
+=======
+        } else if (pilih != 0) {
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
             cout << "Menu tidak tersedia." << endl;
         }
     }

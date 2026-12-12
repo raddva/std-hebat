@@ -44,6 +44,7 @@ void addToInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah) {
     }
 }
 
+<<<<<<< HEAD
 void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
     adrRelation R = findRelation(LR, P, I);
 <<<<<<< HEAD
@@ -51,10 +52,15 @@ void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, b
 =======
     berhasil = (R != NULL && R->jumlah >= jumlah);
 >>>>>>> ee772b4 (update progress real fix loh ya)
+=======
+void removeFromInventory(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
+    adrRelasi R = findRelasi(LR, P, I);
+    berhasil = (jumlah > 0 && R != NULL && R->jumlah >= jumlah);
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
     if (berhasil) {
         R->jumlah = R->jumlah - jumlah;
         if (R->jumlah == 0) {
-            deleteRelation(LR, R);
+            deleteRelasi(LR, R);
             delete R;
         }
     }
@@ -120,9 +126,15 @@ void showHolders(ListRelation LR, adrItem I) {
         cout << " (tidak ada yang punya)" << endl;
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 
 void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
+=======
+}
+
+void addToInventoryLimit(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
     int sisa = MAX_STACK - getJumlah(LR, P, I);
     if (jumlah < sisa) {
         ditambah = jumlah;
@@ -132,6 +144,9 @@ void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, i
     if (ditambah > 0) {
         addToInventory(LR, P, I, ditambah);
     }
+<<<<<<< HEAD
 =======
 >>>>>>> ee772b4 (update progress real fix loh ya)
+=======
+>>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
 }
