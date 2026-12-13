@@ -23,6 +23,7 @@ struct elmRelation {
     adrPlayer player;
     adrItem item;
     int jumlah;
+<<<<<<< HEAD
 =======
 =======
 const int MAX_STACK = 64;
@@ -34,6 +35,8 @@ struct elmRelation {
     adrItem item;       
     int jumlah;         
 >>>>>>> ee772b4 (update progress real fix loh ya)
+=======
+>>>>>>> a6157a8 (salah uppercase)
     adrRelation next;
 };
 
@@ -55,6 +58,7 @@ void showHolders(ListRelation LR, adrItem I);
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
 =======
 void addToInventoryLimit(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
@@ -68,3 +72,8 @@ void addToInventoryLimit(ListRelaTION &LR, adrPlayer P, adrItem I, int jumlah, i
 
 #endif
 >>>>>>> ee772b4 (update progress real fix loh ya)
+=======
+void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
+
+#endif
+>>>>>>> a6157a8 (salah uppercase)

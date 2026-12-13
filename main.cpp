@@ -108,6 +108,7 @@ void seedRecipe(adrRecipe &root) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
 =======
 void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
@@ -115,6 +116,9 @@ void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
 =======
 void seedPlayer(ListPlayer &LP, ListItem LI, Listrelation &LR) {
 >>>>>>> cb3a7e1 (maaf bang lupa push changes)
+=======
+void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
+>>>>>>> a6157a8 (salah uppercase)
     string idP[4] = {"P01", "P02", "P03", "P04"};
     string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
     int i;
@@ -138,6 +142,7 @@ void seedPlayer(ListPlayer &LP, ListItem LI, Listrelation &LR) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
 =======
 void craftItem(adrRecipe root, ListItem LI, ListRelasi &LR, adrPlayer P,
@@ -145,6 +150,9 @@ void craftItem(adrRecipe root, ListItem LI, ListRelasi &LR, adrPlayer P,
 =======
 void craftItem(adrRecipe root, ListItem LI, Listrelation &LR, adrPlayer P,
 >>>>>>> cb3a7e1 (maaf bang lupa push changes)
+=======
+void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
+>>>>>>> a6157a8 (salah uppercase)
                string hasil, int kali, int &status) {
     adrRecipe T = findRecipe(root, hasil);
     adrItem iHasil, iB1, iB2;
@@ -192,7 +200,7 @@ bool adminValidationMenu(){
 int main() {
     ListPlayer LP;
     ListItem LI;
-    Listrelation LR;
+    ListRelation LR;
     adrRecipe root;
 
     bool modeAdmin = false;
@@ -210,7 +218,7 @@ int main() {
     srand(time(NULL));
     createListPlayer(LP);
     createListItem(LI);
-    createListrelation(LR);
+    createListRelation(LR);
     createBST(root);
     seedItem(LI);
 <<<<<<< HEAD
@@ -251,7 +259,7 @@ int main() {
             cout << "ID player: "; cin >> id;
             deletePlayer(LP, id, P);
             if (P != NULL) {
-                deleteAllrelationOfPlayer(LR, P);
+                deleteAllRelationOfPlayer(LR, P);
                 delete P;
                 cout << "Player & inventory-nya dihapus." << endl;
             } else {
