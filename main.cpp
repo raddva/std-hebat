@@ -4,7 +4,7 @@
 #include <ctime>
 #include "player.h"
 #include "item.h"
-#include "relasi.h"
+#include "relation.h"
 #include "recipe.h"
 using namespace std;
 
@@ -107,10 +107,14 @@ void seedRecipe(adrRecipe &root) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
 =======
 void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
 >>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
+=======
+void seedPlayer(ListPlayer &LP, ListItem LI, Listrelation &LR) {
+>>>>>>> cb3a7e1 (maaf bang lupa push changes)
     string idP[4] = {"P01", "P02", "P03", "P04"};
     string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
     int i;
@@ -133,10 +137,14 @@ void seedPlayer(ListPlayer &LP, ListItem LI, ListRelasi &LR) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
 =======
 void craftItem(adrRecipe root, ListItem LI, ListRelasi &LR, adrPlayer P,
 >>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
+=======
+void craftItem(adrRecipe root, ListItem LI, Listrelation &LR, adrPlayer P,
+>>>>>>> cb3a7e1 (maaf bang lupa push changes)
                string hasil, int kali, int &status) {
     adrRecipe T = findRecipe(root, hasil);
     adrItem iHasil, iB1, iB2;
@@ -184,7 +192,7 @@ bool adminValidationMenu(){
 int main() {
     ListPlayer LP;
     ListItem LI;
-    ListRelasi LR;
+    Listrelation LR;
     adrRecipe root;
 
     bool modeAdmin = false;
@@ -202,7 +210,7 @@ int main() {
     srand(time(NULL));
     createListPlayer(LP);
     createListItem(LI);
-    createListRelasi(LR);
+    createListrelation(LR);
     createBST(root);
     seedItem(LI);
 <<<<<<< HEAD
@@ -243,7 +251,7 @@ int main() {
             cout << "ID player: "; cin >> id;
             deletePlayer(LP, id, P);
             if (P != NULL) {
-                deleteAllRelasiOfPlayer(LR, P);
+                deleteAllrelationOfPlayer(LR, P);
                 delete P;
                 cout << "Player & inventory-nya dihapus." << endl;
             } else {

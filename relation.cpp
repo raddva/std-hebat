@@ -45,6 +45,7 @@ void addToInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
     adrRelation R = findRelation(LR, P, I);
 <<<<<<< HEAD
@@ -55,12 +56,16 @@ void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, b
 =======
 void removeFromInventory(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
     adrRelasi R = findRelasi(LR, P, I);
+=======
+void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
+    adrRelation R = findRelation(LR, P, I);
+>>>>>>> cb3a7e1 (maaf bang lupa push changes)
     berhasil = (jumlah > 0 && R != NULL && R->jumlah >= jumlah);
 >>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
     if (berhasil) {
         R->jumlah = R->jumlah - jumlah;
         if (R->jumlah == 0) {
-            deleteRelasi(LR, R);
+            deleteRelation(LR, R);
             delete R;
         }
     }
@@ -133,8 +138,12 @@ void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, i
 =======
 }
 
+<<<<<<< HEAD
 void addToInventoryLimit(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
 >>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
+=======
+void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
+>>>>>>> cb3a7e1 (maaf bang lupa push changes)
     int sisa = MAX_STACK - getJumlah(LR, P, I);
     if (jumlah < sisa) {
         ditambah = jumlah;

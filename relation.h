@@ -1,10 +1,15 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 #ifndef RELATION_H
 #define RELATION_H
 =======
 #ifndef RELASI_H
 #define RELASI_H
 >>>>>>> ee772b4 (update progress real fix loh ya)
+=======
+#ifndef RELATION_H
+#define RELATION_H
+>>>>>>> cb3a7e1 (maaf bang lupa push changes)
 
 #include "player.h"
 #include "item.h"
@@ -49,10 +54,14 @@ void showInventory(ListRelation LR, adrPlayer P);
 void showHolders(ListRelation LR, adrItem I);
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
 =======
 void addToInventoryLimit(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
 >>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
+=======
+void addToInventoryLimit(ListRelaTION &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah);
+>>>>>>> cb3a7e1 (maaf bang lupa push changes)
 
 #endif
 =======
