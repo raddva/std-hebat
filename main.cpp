@@ -56,6 +56,9 @@ void showMenu(bool admin) {
         cout << "12. Tambah item master" << endl;
         cout << "13. Tambah resep" << endl;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 468a292 (darrel dan nadya gay)
         cout << "14. Lihat item master" << endl;
         cout << "15. Hapus resep" << endl;
         cout << "16. Keluar dari mode admint" << endl;
@@ -65,6 +68,7 @@ void showMenu(bool admin) {
         // cout << "13. Hapus resep" << endl; //ini kenapa user bisa hapus resep jir
         cout << "0.  Keluar" << endl;
         cout << "Pilih: ";
+<<<<<<< HEAD
     }
 =======
     }
@@ -73,6 +77,9 @@ void showMenu(bool admin) {
     cout << "0.  Keluar" << endl;
     cout << "Pilih: ";
 >>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
+=======
+    }
+>>>>>>> 468a292 (darrel dan nadya gay)
 }
 
 void seedItem(ListItem &LI) {
@@ -434,6 +441,9 @@ int main() {
             deleteRecipe(root, nama);
             cout << "Jika ada, resep sudah dihapus." << endl;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 468a292 (darrel dan nadya gay)
         } else if (pilih == 16 && modeAdmin){
             cout << "Anda kembali menjadi rakyat biasa" << endl ;
             modeAdmin = false; 
@@ -445,9 +455,12 @@ int main() {
             cout << "HmmMmmmmmmmm Suspicious" << endl;
           }
         }else if (pilih != 0) {
+<<<<<<< HEAD
 =======
         } else if (pilih != 0) {
 >>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
+=======
+>>>>>>> 468a292 (darrel dan nadya gay)
             cout << "Menu tidak tersedia." << endl;
         }
     }
