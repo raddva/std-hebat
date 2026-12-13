@@ -74,7 +74,7 @@ void seedRecipe(adrRecipe &root) {
     insertRecipe(root, createNodeRecipe(r));
 }
 
-void seedPlayer(ListPlayer &LP, ListItem LI, Listrelation &LR) {
+void seedPlayer(ListPlayer &LP, ListItem LI, ListRelation &LR) {
     string idP[4] = {"P01", "P02", "P03", "P04"};
     string nmP[4] = {"Steve", "Alex", "Herobrine", "Notch"};
     int i;
@@ -96,7 +96,7 @@ void seedPlayer(ListPlayer &LP, ListItem LI, Listrelation &LR) {
     addToInventory(LR, findPlayer(LP, "P04"), findItemByNama(LI, "Sand"), 6);
 }
 
-void craftItem(adrRecipe root, ListItem LI, Listrelation &LR, adrPlayer P,
+void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
                string hasil, int kali, int &status) {
     adrRecipe T = findRecipe(root, hasil);
     adrItem iHasil, iB1, iB2;
@@ -133,7 +133,7 @@ void craftItem(adrRecipe root, ListItem LI, Listrelation &LR, adrPlayer P,
 int main() {
     ListPlayer LP;
     ListItem LI;
-    Listrelation LR;
+    ListRelation LR;
     adrRecipe root;
 
     bool modeAdmin = false;
@@ -151,7 +151,7 @@ int main() {
     srand(time(NULL));
     createListPlayer(LP);
     createListItem(LI);
-    createListrelation(LR);
+    createListRelation(LR);
     createBST(root);
     seedItem(LI);
     seedRecipe(root);
@@ -180,7 +180,7 @@ int main() {
             cout << "ID player: "; cin >> id;
             deletePlayer(LP, id, P);
             if (P != NULL) {
-                deleteAllrelationOfPlayer(LR, P);
+                deleteAllRelationOfPlayer(LR, P);
                 delete P;
                 cout << "Player & inventory-nya dihapus." << endl;
             } else {
