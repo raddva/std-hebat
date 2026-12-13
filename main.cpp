@@ -36,11 +36,16 @@ void showMenu(bool admin) {
     if (admin) {
         cout << "12. Tambah item master" << endl;
         cout << "13. Tambah resep" << endl;
+        cout << "14. Lihat item master" << endl;
+        cout << "15. Hapus resep" << endl;
+        cout << "16. Keluar dari mode admint" << endl;
+        cout << "0.  Keluar" << endl;
+    }else {
+        cout << "12. Lihat item master" << endl;
+        // cout << "13. Hapus resep" << endl; //ini kenapa user bisa hapus resep jir
+        cout << "0.  Keluar" << endl;
+        cout << "Pilih: ";
     }
-    cout << "14. Lihat item master" << endl;
-    cout << "15. Hapus resep" << endl;
-    cout << "0.  Keluar" << endl;
-    cout << "Pilih: ";
 }
 
 void seedItem(ListItem &LI) {
@@ -128,6 +133,17 @@ void craftItem(adrRecipe root, ListItem LI, ListRelation &LR, adrPlayer P,
             addToInventory(LR, P, iHasil, T->info.jumlahHasil * kali);
         }
     }
+}
+
+bool adminValidationMenu(){
+  string whatShouldINamedThisVariable; 
+
+  cout << "So long nerds "; 
+  cin >> whatShouldINamedThisVariable; 
+  if (whatShouldINamedThisVariable == "Technoblade-Never-Dies"){
+   return true;  
+  }
+  return false;
 }
 
 int main() {
@@ -348,13 +364,23 @@ int main() {
             } else {
                 cout << "Resep untuk item ini sudah ada." << endl;
             }
-        } else if (pilih == 14) {
+        } else if ((pilih == 14 && modeAdmin) || (pilih == 12 && !modeAdmin)) {
             showItem(LI);
-        } else if (pilih == 15) {
+        } else if ((pilih == 15 && modeAdmin) /*|| (pilih == 13 && !modeAdmin)*/) {
             cout << "Nama item hasil: "; cin >> nama;
             deleteRecipe(root, nama);
             cout << "Jika ada, resep sudah dihapus." << endl;
-        } else if (pilih != 0) {
+        } else if (pilih == 16 && modeAdmin){
+            cout << "Anda kembali menjadi rakyat biasa" << endl ;
+            modeAdmin = false; 
+        } else if (pilih == 1977 && !modeAdmin){
+          modeAdmin = adminValidationMenu();
+          if (modeAdmin){
+            cout << "Ball knower" << endl; 
+          }else {
+            cout << "HmmMmmmmmmmm Suspicious" << endl;
+          }
+        }else if (pilih != 0) {
             cout << "Menu tidak tersedia." << endl;
         }
     }
