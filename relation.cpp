@@ -44,24 +44,9 @@ void addToInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah) {
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
     adrRelation R = findRelation(LR, P, I);
-<<<<<<< HEAD
     berhasil = (jumlah > 0 && R != NULL && R->jumlah >= jumlah);
-=======
-    berhasil = (R != NULL && R->jumlah >= jumlah);
->>>>>>> ee772b4 (update progress real fix loh ya)
-=======
-void removeFromInventory(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
-    adrRelasi R = findRelasi(LR, P, I);
-=======
-void removeFromInventory(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, bool &berhasil) {
-    adrRelation R = findRelation(LR, P, I);
->>>>>>> cb3a7e1 (maaf bang lupa push changes)
-    berhasil = (jumlah > 0 && R != NULL && R->jumlah >= jumlah);
->>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
     if (berhasil) {
         R->jumlah = R->jumlah - jumlah;
         if (R->jumlah == 0) {
@@ -130,20 +115,9 @@ void showHolders(ListRelation LR, adrItem I) {
     if (n == 0) {
         cout << " (tidak ada yang punya)" << endl;
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
 }
 
 void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
-=======
-}
-
-<<<<<<< HEAD
-void addToInventoryLimit(ListRelasi &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
->>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
-=======
-void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, int &ditambah) {
->>>>>>> cb3a7e1 (maaf bang lupa push changes)
     int sisa = MAX_STACK - getJumlah(LR, P, I);
     if (jumlah < sisa) {
         ditambah = jumlah;
@@ -153,9 +127,4 @@ void addToInventoryLimit(ListRelation &LR, adrPlayer P, adrItem I, int jumlah, i
     if (ditambah > 0) {
         addToInventory(LR, P, I, ditambah);
     }
-<<<<<<< HEAD
-=======
->>>>>>> ee772b4 (update progress real fix loh ya)
-=======
->>>>>>> ee356df (add revisian, maxint64 tp saya set maxitem = 64)
 }
